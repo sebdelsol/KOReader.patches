@@ -41,14 +41,14 @@ function UIFont:init()
     self.fonts = {}
     for _, name in ipairs(cre.getFontFaces()) do
         local path_regular = cre.getFontFaceFilenameAndFaceIndex(name)
-        if path_regular then
+        if type(path_regular) == "string" and path_regular ~= "" then
             local path_bold = get_bold_path(path_regular)
             if path_exists[path_regular] and path_exists[path_bold] then
                 table.insert(self.font_list, name)
                 self.fonts[name] = { regular = path_regular, bold = path_bold }
             end
         else
-            logger.dbg("[ui-font] skipping unresolved font face:", name)
+            logger.dbg("[ui-font] skipping unresolved font face:", name, path_regular)
         end
     end
 
