@@ -76,6 +76,8 @@ ReaderFooter.loadPreset = function(self, preset)
     end
     saveCurrentPresetName()
     orig_ReaderFooter_loadPreset(self, preset)
+    -- preserve bottom padding when switching presets
+    self.settings.container_bottom_padding = previous_settings.container_bottom_padding
     ReaderFooter.refreshFooter = orig_ReaderFooter_refreshFooter
 end
 
